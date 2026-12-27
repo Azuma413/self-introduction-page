@@ -12,6 +12,7 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { projectsData } from '../data/projects.js';
 import { latestNews } from '../data/news.js';
+import { gamesData } from '../data/games.js';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const ROOT = join(__dirname, '..');
@@ -256,6 +257,42 @@ for (const p of posts) {
   };
   writePage(path, buildPage({ path, title: `${p.title} | ${AUTHOR}`, description, image: DEFAULT_OG_IMAGE, jsonld, fallbackHtml: fallback }));
   addSitemap(path, /^\d{4}-\d{2}-\d{2}/.test(p.date) ? p.date : undefined);
+}
+
+// Games index
+{
+  const description =
+    'Ten original robot-themed browser mini-games across ten distinct genres — by Kaneyoshi Hiratsuka.';
+  const listHtml = gamesData
+    .map(
+      (g) =>
+        `<li><a href="${escHtml(g.url)}">${escHtml(g.title)}</a> (${escHtml(g.genre)}) — ${escHtml(g.description)}</li>`
+    )
+    .join('');
+  const fallback =
+    `<main style="max-width:48rem;margin:0 auto;padding:6rem 1.5rem;font-family:sans-serif">` +
+    `<h1>Robot Mini-Games</h1><p>${escHtml(description)}</p><ul>${listHtml}</ul>` +
+    `<p><a href="/">${escHtml(AUTHOR)}</a></p></main>`;
+  const jsonld = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: `Games | ${AUTHOR}`,
+    description,
+    url: SITE + '/games/',
+    author: { '@type': 'Person', name: AUTHOR },
+  };
+  writePage(
+    '/games/',
+    buildPage({
+      path: '/games/',
+      title: `Games | ${AUTHOR}`,
+      description,
+      image: DEFAULT_OG_IMAGE,
+      jsonld,
+      fallbackHtml: fallback,
+    })
+  );
+  addSitemap('/games/');
 }
 
 // Static application pages are copied from public/ by Vite.

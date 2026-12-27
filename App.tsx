@@ -8,6 +8,7 @@ import Projects from './components/Projects';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import BlogPage from './components/BlogPage';
+import GamesPage from './components/GamesPage';
 import ProjectDetailPage from './components/ProjectDetailPage';
 import S2A2Page from './components/S2A2Page';
 import GatedVLAPage from './components/GatedVLAPage';
@@ -42,6 +43,7 @@ const App: FC = () => {
           <Route path="/" element={<Home />} />
           <Route path="/blog" element={<BlogPage />} />
           <Route path="/blog/:slug" element={<BlogPage />} />
+          <Route path="/games" element={<GamesPage />} />
           {/* Static path wins over the generic ":slug" route below. */}
           <Route path="/projects/s2a2" element={<S2A2Page />} />
           <Route path="/projects/gatedvla" element={<GatedVLAPage />} />

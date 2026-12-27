@@ -14,6 +14,7 @@ const Header: FC = () => {
     { href: '/#projects', label: 'Projects', section: 'projects' },
     { href: '/blog', label: 'Blog', section: null },
     { href: 'https://azuma413.github.io/paper-talks/', label: 'Paper Talks', section: null },
+    { href: '/games', label: 'Games', section: null },
     { href: '/#contact', label: 'Contact', section: 'contact' },
   ];
 
@@ -33,8 +34,8 @@ const Header: FC = () => {
     }
     e.preventDefault();
 
-    if (link.href === '/blog') {
-      navigate('/blog');
+    if (link.href === '/blog' || link.href === '/games') {
+      navigate(link.href);
       return;
     }
 

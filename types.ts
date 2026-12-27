@@ -43,3 +43,20 @@ export interface Post {
   excerpt: string;
   content: string;
 }
+
+export type GameCategory = 'action' | 'strategy' | 'sim';
+
+export interface GameItem {
+  id: string;
+  number: string;
+  title: string;
+  subtitle: string;
+  genre: string;
+  category: GameCategory;
+  description: string;
+  controls: string;
+  tags: string[];
+  url: string;
+  accent: string;
+}
+
